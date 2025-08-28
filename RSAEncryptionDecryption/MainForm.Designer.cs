@@ -77,8 +77,7 @@
             EncryptTextBox.Name = "EncryptTextBox";
             EncryptTextBox.ScrollBars = ScrollBars.Both;
             EncryptTextBox.Size = new Size(762, 132);
-            EncryptTextBox.TabIndex = 3;
-            EncryptTextBox.TextChanged += EncryptTextBox_TextChanged;
+            EncryptTextBox.TabIndex = 3;            
             // 
             // EncryptedTextLabel
             // 

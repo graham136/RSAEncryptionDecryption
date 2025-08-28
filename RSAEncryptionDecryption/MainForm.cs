@@ -5,8 +5,7 @@ namespace RSAEncryptionDecryption
     public partial class MainForm : Form
     {
         public string PublicKey { get; private set; }
-        public string PrivateKey { get; private set; }
-        public byte[] EncryptedData { get; private set; }
+        public string PrivateKey { get; private set; }        
         public byte[] DecryptedData { get; private set; }
         public string PlainText { get; private set; }
         public string EncryptedText { get; private set; }
@@ -31,6 +30,7 @@ namespace RSAEncryptionDecryption
 
         private void EncryptButton_Click(object sender, EventArgs e)
         {
+            PlainText = PlainTextBox.Text;
             using var rsa = RSA.Create();
             {
                 rsa.ImportFromPem(PublicKey.ToCharArray());
@@ -64,11 +64,6 @@ namespace RSAEncryptionDecryption
                 DecryptTextBox.Text = DecryptedText;
                 MessageBox.Show("Decryption Successful!", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
             }
-        }
-
-        private void EncryptTextBox_TextChanged(object sender, EventArgs e)
-        {
-
         }
     }
 }
